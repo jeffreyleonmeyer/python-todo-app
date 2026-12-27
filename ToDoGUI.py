@@ -1,4 +1,8 @@
 
+"""
+ ToDo Tracker by Jeffrey L Meyer, BS
+"""
+
 import FreeSimpleGUI as sg
 import functions as fn
 
@@ -21,15 +25,12 @@ del_button = sg.Button("Delete",
 # Layout the window
 window = sg.Window("To-Do Tracker",
                    use_custom_titlebar=True,
-                   titlebar_background_color="black",
-                   titlebar_text_color="white",
                    titlebar_icon="YouTubeWatermark.png",
                    layout=[[label],[input_box,add_button],
                            [list_box,edit_button],
                            [del_button,close_button]],
                    font=("Helvetica", 20),
                    background_color="Tan",
-                   margins=(50,50),
                    element_padding=(10,10),
                    resizable=True
                 )

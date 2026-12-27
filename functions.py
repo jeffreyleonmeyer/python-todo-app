@@ -1,3 +1,5 @@
+import os
+
 FILEPATH = "todolist.txt"
 
 
@@ -10,6 +12,9 @@ def get_todos(file_path=FILEPATH):
             todos_local = file.readlines()
             return todos_local
     except FileNotFoundError:
+        if not os.path.isfile(file_path):
+            with open(file_path, "w") as file:
+                pass
         return []
 
 def write_todos(todos_arg, file_path=FILEPATH):
