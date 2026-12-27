@@ -8,20 +8,25 @@ add_button = sg.Button("Add")
 list_box = sg.Listbox(values=fn.get_todos(),
                       key="todoList",
                       enable_events=True,
-                      size=(45,10))
+                      size=(45,10),
+                      font=("Helvetica", 14))
 edit_button = sg.Button("Update")
+close_button = sg.Button("Close")
+del_button = sg.Button("Delete")
+
 
 # Layout the window
 window = sg.Window("To-Do Tracker",
-                   layout=[
-                       [label,input_box,add_button],
-                       [list_box,edit_button]
-                   ],
-                   font=("Helvetica", 20)
+                   layout=[[label,input_box,add_button], [list_box,edit_button],[del_button,close_button]],
+                   font=("Helvetica", 20),
+                   resizable=True,
+                   background_color="Tan"
                 )
+
 # Function to update the listbox after adding, deleting or updating
 def updateList():
     window["todoList"].update(values=todos)
+    window["todoTB"].update(value="")
 
 while True:
     event, values = window.read()
@@ -44,8 +49,15 @@ while True:
             updateList()
         case "todoList":
             window["todoTB"].update(values['todoList'][0].replace("\n", ""))
-
-
+        case "Delete":
+            todo_to_delete = values["todoList"][0]
+            todos = fn.get_todos()
+            idx = todos.index(todo_to_delete)
+            del todos[idx]
+            fn.write_todos(todos)
+            updateList()
+        case "Close":
+            break
         case sg.WIN_CLOSED:
             break
 
