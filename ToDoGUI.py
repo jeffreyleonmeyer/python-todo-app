@@ -3,16 +3,26 @@ import FreeSimpleGUI as sg
 import functions as fn
 
 label = sg.Text("Type in a to-do")
-input_box = sg.InputText(tooltip="Enter todo", key="todotext")
-
+input_box = sg.InputText(tooltip="Enter todo", key="todoTB")
 add_button = sg.Button("Add")
+list_box = sg.Listbox(values=fn.get_todos(),
+                      key="todoList",
+                      enable_events=True,
+                      size=(45,10))
+edit_button = sg.Button("Update")
 
+# Layout the window
 window = sg.Window("To-Do Tracker",
                    layout=[
-                       [label,input_box,add_button]
+                       [label,input_box,add_button],
+                       [list_box,edit_button]
                    ],
                    font=("Helvetica", 20)
                 )
+# Function to update the listbox after adding, deleting or updating
+def updateList():
+    window["todoList"].update(values=todos)
+
 while True:
     event, values = window.read()
     print(event)
@@ -20,9 +30,22 @@ while True:
     match event:
         case "Add":
             todos = fn.get_todos()
-            new_todo = values["todotext"] + "\n"
+            new_todo = values["todoTB"] + "\n"
             todos.append(new_todo)
             fn.write_todos(todos)
+            updateList()
+        case "Update":
+            todo_to_edit = values["todoList"][0]
+            new_todo = values["todoTB"] + "\n"
+            todos = fn.get_todos()
+            idx = todos.index(todo_to_edit)
+            todos[idx] = new_todo
+            fn.write_todos(todos)
+            updateList()
+        case "todoList":
+            window["todoTB"].update(values['todoList'][0].replace("\n", ""))
+
+
         case sg.WIN_CLOSED:
             break
 
