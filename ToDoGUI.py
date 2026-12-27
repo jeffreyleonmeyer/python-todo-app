@@ -2,8 +2,8 @@
 import FreeSimpleGUI as sg
 import functions as fn
 
-label = sg.Text("Type in a to-do")
-input_box = sg.InputText(tooltip="Enter todo", key="todoTB")
+label = sg.Text("Type in a to-do",background_color="Tan",text_color="Black")
+input_box = sg.InputText(tooltip="Enter todo", key="todoTB",size=(30,1))
 add_button = sg.Button("Add")
 list_box = sg.Listbox(values=fn.get_todos(),
                       key="todoList",
@@ -17,10 +17,18 @@ del_button = sg.Button("Delete")
 
 # Layout the window
 window = sg.Window("To-Do Tracker",
-                   layout=[[label,input_box,add_button], [list_box,edit_button],[del_button,close_button]],
+                   use_custom_titlebar=True,
+                   titlebar_background_color="black",
+                   titlebar_text_color="white",
+                   titlebar_icon="YouTubeWatermark.png",
+                   layout=[[label,input_box,add_button],
+                           [list_box,edit_button],
+                           [del_button,close_button]],
                    font=("Helvetica", 20),
-                   resizable=True,
-                   background_color="Tan"
+                   background_color="Tan",
+                   margins=(50,50),
+                   element_padding=(10,10),
+                   resizable=True
                 )
 
 # Function to update the listbox after adding, deleting or updating
@@ -40,22 +48,29 @@ while True:
             fn.write_todos(todos)
             updateList()
         case "Update":
-            todo_to_edit = values["todoList"][0]
-            new_todo = values["todoTB"] + "\n"
-            todos = fn.get_todos()
-            idx = todos.index(todo_to_edit)
-            todos[idx] = new_todo
-            fn.write_todos(todos)
-            updateList()
+            try:
+                todo_to_edit = values["todoList"][0]
+                new_todo = values["todoTB"] + "\n"
+                todos = fn.get_todos()
+                idx = todos.index(todo_to_edit)
+                todos[idx] = new_todo
+                fn.write_todos(todos)
+                updateList()
+            except IndexError:
+                print("Bad index")
+
         case "todoList":
             window["todoTB"].update(values['todoList'][0].replace("\n", ""))
         case "Delete":
-            todo_to_delete = values["todoList"][0]
-            todos = fn.get_todos()
-            idx = todos.index(todo_to_delete)
-            del todos[idx]
-            fn.write_todos(todos)
-            updateList()
+            try:
+                todo_to_delete = values["todoList"][0]
+                todos = fn.get_todos()
+                idx = todos.index(todo_to_delete)
+                del todos[idx]
+                fn.write_todos(todos)
+                updateList()
+            except IndexError:
+                print("Bad index")
         case "Close":
             break
         case sg.WIN_CLOSED:
