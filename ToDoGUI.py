@@ -4,7 +4,9 @@ import functions as fn
 
 label = sg.Text("Type in a to-do",background_color="Tan",text_color="Black")
 input_box = sg.InputText(tooltip="Enter todo", key="todoTB",size=(30,1))
-add_button = sg.Button("Add")
+add_button = sg.Button("Add",
+                       button_color=("White","Green"),
+                       )
 list_box = sg.Listbox(values=fn.get_todos(),
                       key="todoList",
                       enable_events=True,
@@ -12,7 +14,8 @@ list_box = sg.Listbox(values=fn.get_todos(),
                       font=("Helvetica", 14))
 edit_button = sg.Button("Update")
 close_button = sg.Button("Close")
-del_button = sg.Button("Delete")
+del_button = sg.Button("Delete",
+                       button_color=("White","Red"),)
 
 
 # Layout the window
@@ -21,7 +24,7 @@ window = sg.Window("To-Do Tracker",
                    titlebar_background_color="black",
                    titlebar_text_color="white",
                    titlebar_icon="YouTubeWatermark.png",
-                   layout=[[label,input_box,add_button],
+                   layout=[[label],[input_box,add_button],
                            [list_box,edit_button],
                            [del_button,close_button]],
                    font=("Helvetica", 20),
