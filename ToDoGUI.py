@@ -24,8 +24,6 @@ del_button = sg.Button("Delete",
 
 # Layout the window
 window = sg.Window("To-Do Tracker",
-                   use_custom_titlebar=True,
-                   titlebar_icon="YouTubeWatermark.png",
                    layout=[[label],[input_box,add_button],
                            [list_box,edit_button],
                            [del_button,close_button]],
